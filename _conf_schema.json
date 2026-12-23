@@ -1,0 +1,110 @@
+{
+    "enable_natural_language": {
+        "description": "启用自然语言触发",
+        "type": "bool",
+        "default": true,
+        "hint": "控制私聊或 @bot 后的前置下载判定。关闭后仍可使用 /b站视频、/搜视频、/bvid，明确的下载请求也可由主模型调用工具。"
+    },
+    "auto_download_bare_link": {
+        "description": "自动下载单独发送的 BV 号或 B 站链接",
+        "type": "bool",
+        "default": false,
+        "hint": "仅在启用自然语言触发时生效。默认将单独发送的 BV 号或 B 站链接留给对话。"
+    },
+    "sessdata": {
+        "description": "B站 SESSDATA",
+        "type": "string",
+        "default": "",
+        "hint": "可选。登录 B 站后从浏览器 Cookie 复制 SESSDATA，可提高可下载画质；不填也能搜索和下载普通清晰度。"
+    },
+    "buvid3": {
+        "description": "B站 buvid3",
+        "type": "string",
+        "default": "",
+        "hint": "可选。通常留空即可，插件会自动申请访客标识；遇到搜索被风控时可手动填写。"
+    },
+    "proxy": {
+        "description": "HTTP 代理",
+        "type": "string",
+        "default": "",
+        "hint": "可选，例如 http://127.0.0.1:7890；留空直连。"
+    },
+    "max_height": {
+        "description": "最大画质（像素高度）",
+        "type": "int",
+        "default": 1080,
+        "hint": "1080 表示最高 1080P，720 表示最高 720P；填 0 表示不限制。"
+    },
+    "max_file_mb": {
+        "description": "MP4 文件大小上限（MB）",
+        "type": "float",
+        "default": 100.0,
+        "hint": "下载前会按码率估算并自动降画质；填 0 表示不限制。QQ 群文件/视频上传通常有平台限制。"
+    },
+    "video_upload_limit_mb": {
+        "description": "视频发送大小上限（MB）",
+        "type": "float",
+        "default": 100.0,
+        "hint": "实际选择画质时会同时受 max_file_mb 和该值限制。QQ 视频消息通常不适合超过 100 MB；填 0 表示不额外限制。"
+    },
+    "min_confidence": {
+        "description": "最低匹配置信度（%）",
+        "type": "int",
+        "default": 30,
+        "hint": "低于该值时不会下载，而是返回前 3 个候选让用户补充关键词；填 0 表示始终下载最高分结果。"
+    },
+    "max_concurrent_downloads": {
+        "description": "最大同时下载数",
+        "type": "int",
+        "default": 1,
+        "hint": "建议保持 1，避免多个大文件同时占用带宽和磁盘。"
+    },
+    "max_queued_downloads": {
+        "description": "最大额外排队任务数",
+        "type": "int",
+        "default": 4,
+        "hint": "用于限制额外接单。搜索、排队、下载和发送都占用接单名额，范围 0–20。"
+    },
+    "user_cooldown_seconds": {
+        "description": "同一平台用户的请求间隔（秒）",
+        "type": "int",
+        "default": 30,
+        "hint": "从成功接单起计算，同一用户跨群聊和私聊共用间隔。填 0 可关闭。"
+    },
+    "download_timeout_seconds": {
+        "description": "单次下载及封装总超时（秒）",
+        "type": "int",
+        "default": 180,
+        "hint": "包含该视频的候选重试、下载和 ffmpeg 封装。范围 5–900 秒。"
+    },
+    "max_videos_mb": {
+        "description": "已保存视频总容量（MB）",
+        "type": "int",
+        "default": 500,
+        "hint": "在插件数据目录中按最近使用时间淘汰较旧的 MP4。正在发送的视频会优先保留。"
+    },
+    "video_ttl_hours": {
+        "description": "已保存视频最长保留时间（小时）",
+        "type": "int",
+        "default": 72,
+        "hint": "按最后保存或发送的时间计算。插件启动和任务结束时清理。"
+    },
+    "request_timeout": {
+        "description": "网络请求超时（秒）",
+        "type": "int",
+        "default": 25,
+        "hint": "B 站接口和 CDN 下载的单次读取超时。大文件下载时该值是最长静默时间。"
+    },
+    "cache_ttl_hours": {
+        "description": "缓存保留时间（小时）",
+        "type": "int",
+        "default": 24,
+        "hint": "插件启动时清理过期缓存，任务结束后按五分钟间隔检查。"
+    },
+    "ffmpeg_path": {
+        "description": "ffmpeg 可执行文件路径",
+        "type": "string",
+        "default": "",
+        "hint": "可选。留空时依次查找 FFMPEG 环境变量、系统 PATH、插件 bin 目录和 imageio-ffmpeg 自带版本。"
+    }
+}

@@ -1,0 +1,29 @@
+name: astrbot_plugin_bili_video
+display_name: B站视频搜索
+desc: 搜索 B 站视频，按标题和内容置信度选出最匹配的一个，下载音视频并合并为 MP4 发送。支持指令和自然语言触发。
+help: |
+  用法：
+  /b站视频 <关键词、BV 号或视频链接>
+  别名 /搜视频、/bvid。
+
+  自然语言（私聊或 @bot）：
+  搜索b站上关于猫咪的搞笑视频发过来
+  搜索 B 站的猫咪视频发过来
+  帮我找一下B站上初音未来的千本樱视频
+  BV1xx411c7mD
+
+  例：
+  /b站视频 Bad Apple
+  /搜视频 初音未来 千本樱
+  /bvid BV1xx411c7mD
+
+  说明：
+  - 会自动选择画质并限制文件体积，超限时可调大 max_file_mb。
+  - 下载完成的 MP4 保存在插件数据目录，按保留期和容量上限自动清理。
+  - 依赖会安装 imageio-ffmpeg；填写 ffmpeg_path 可指定其他 ffmpeg。
+  - 在配置里填写 SESSDATA 可提高可下载画质。
+version: v1.2.0
+author: jiyek
+astrbot_version: ">=4.17.0"
+support_platforms:
+  - aiocqhttp
